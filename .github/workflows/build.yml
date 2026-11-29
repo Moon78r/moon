@@ -8,10 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o -q *.zip
-      - name: Fix Java target
-        run: |
-          sed -i 's/buildFeatures { compose = true }/buildFeatures { compose = true }\n    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }/' ChessAnalyzerAndroid/app/build.gradle.kts
+        run: unzip -o -q chess-app.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
