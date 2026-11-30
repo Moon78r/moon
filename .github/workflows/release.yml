@@ -1,0 +1,81 @@
+name: Build signed release
+
+# يشتغل يدويًا (Run workflow) أو تلقائيًا عند دفع وسم بصيغة v0.9.0
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # لازم فقط لرفع الملفات على صفحة Release عند الوسوم
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: unzip -o -q chess-app.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Check signing secrets
+        run: |
+          missing=0
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v is not set"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Prepare keystore
+        working-directory: ChessAnalyzerAndroid
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          # keystore.properties يقرأه app/build.gradle.kts تلقائيًا (والملف مستثنى من Git)
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+
+      - name: Build release APK
+        working-directory: ChessAnalyzerAndroid
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Verify APK signature
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          APK=$(ls ChessAnalyzerAndroid/app/build/outputs/apk/release/*.apk | head -1)
+          echo "APK: $APK"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+
+      - name: Cleanup keystore
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/release.jks" ChessAnalyzerAndroid/keystore.properties
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessAnalyzer-release
+          path: ChessAnalyzerAndroid/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ChessAnalyzerAndroid/app/build/outputs/apk/release/*.apk
