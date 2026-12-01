@@ -1,7 +1,7 @@
 # وصف المتجر — Chess Analyzer (Uptodown)
 
 > راجع حدود الحروف في نموذج Uptodown أثناء إدخال البيانات وعدّل الطول إذا لزم.
-> استبدل `[بريدك]` و`[رابط سياسة الخصوصية]` قبل النشر.
+> استبدل `[awwad301171@gmail.com]` و`[https://moon78r.github.io/chess-analyzer-privacy/]` قبل النشر.
 
 ---
 
@@ -37,7 +37,7 @@
 
 ⚠️ تنويه: تطبيق غير رسمي، وغير تابع لـ Chess.com أو Lichess أو أي من خدمات التحليل المستخدمة. جميع العلامات التجارية تعود لأصحابها.
 
-للدعم والاقتراحات: [بريدك]
+للدعم والاقتراحات: [awwad301171@gmail.com]
 
 ---
 
@@ -68,12 +68,12 @@ Paste any Chess.com game link (live or daily), or share it straight from the Che
 • Analysis requires an internet connection.
 • Standard chess only (no Chess960).
 • The app shows ads (Google AdMob). Game review unlocks by watching a short ad, once per game.
-• No account required and we don't collect your personal data. Details in our Privacy Policy: [privacy policy URL]
+• No account required and we don't collect your personal data. Details in our Privacy Policy: [[https://moon78r.github.io/chess-analyzer-privacy/]
 • Users in Europe can manage ad consent from "Privacy & ad settings" inside the app.
 
 ⚠️ Disclaimer: unofficial app, not affiliated with Chess.com, Lichess or any analysis service used. All trademarks belong to their respective owners.
 
-Support & feedback: [your email]
+Support & feedback: [awwad301171@gmail.com]
 
 ---
 
