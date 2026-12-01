@@ -2,7 +2,7 @@
 
 **آخر تحديث:** 30 نوفمبر 2026
 **اسم الحزمة:** com.royal.chessanalyzer
-**المطوّر:** [اسمك أو اسم الفريق] — **للتواصل:** [بريدك الإلكتروني]
+**المطوّر:** [Moon Light] — **للتواصل:** [awwad301171@gmail.com]
 
 ## 1. ما الذي يفعله التطبيق
 Chess Analyzer تطبيق غير رسمي يحلّل مباريات الشطرنج المنشورة على Chess.com، ويعرض تقييم النقلات وملخص الدقة ووضع مراجعة. التطبيق غير تابع لـ Chess.com أو Lichess أو أي خدمة أخرى مذكورة هنا.
@@ -46,7 +46,7 @@ Chess Analyzer تطبيق غير رسمي يحلّل مباريات الشطرن
 
 **Last updated:** November 30, 2026
 **Package:** com.royal.chessanalyzer
-**Developer:** [your name or team] — **Contact:** [your email]
+**Developer:** [Moon Light] — **Contact:** [awwad301171@gmail.com]
 
 ## 1. What the app does
 Chess Analyzer is an unofficial app that analyzes chess games published on Chess.com and shows move evaluations, an accuracy summary and a review mode. It is not affiliated with Chess.com, Lichess or any other service mentioned here.
@@ -79,7 +79,7 @@ We use **Google's User Messaging Platform (UMP)** to show a consent message befo
 The app is not directed to children under 13 (or the higher minimum age in your country), and we do not knowingly collect their data.
 
 ## 9. Your rights
-We hold no personal data on our servers. You can delete local data by removing games from History or uninstalling the app. Depending on your country (e.g. GDPR), you may have rights of access, deletion or objection with the third parties above (such as Google). For privacy questions contact: [your email].
+We hold no personal data on our servers. You can delete local data by removing games from History or uninstalling the app. Depending on your country (e.g. GDPR), you may have rights of access, deletion or objection with the third parties above (such as Google). For privacy questions contact: [awwad301171@gmail.com].
 
 ## 10. Changes
 We may update this policy; the "Last updated" date above will change accordingly.
